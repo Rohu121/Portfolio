@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #0c0c10;
+  --surface: #14141b;
+  --surface-elevated: #1a1a23;
+  --fg: #f0eff5;
+  --mute: #9e9cae;
+  --line: #272630;
+  --accent: #a990ff;
+  --accent-ink: #110d1e;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* 3D Möbius Clock Mechanics */
+.mobius-clock {
+  container-type: inline-size;
+  perspective: 1180px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.mobius-face {
+  position: relative;
+  width: 100%;
+  height: 100cqw;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: grab;
+}
+
+.mobius-face.is-dragging {
+  cursor: grabbing;
+}
+
+.mobius-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15.8cqw;
+  height: 21cqw;
+  transform-style: preserve-3d;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.mobius-side {
+  position: absolute;
+  inset: 0;
+  border-radius: 2.2cqw;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 1.5cqw 3.4cqw rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobius-front {
+  background: #0b0d14;
+  color: #fff;
+}
+
+.mobius-back {
+  transform: rotateX(180deg);
+  background: linear-gradient(160deg, #171721, #0c0c12);
+  color: var(--fg);
+  border-color: color-mix(in oklab, var(--c) 48%, rgba(255, 255, 255, 0.14));
+}
+
+.mobius-card:hover .mobius-front,
+.mobius-card:focus-visible .mobius-front {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 0 4.5cqw color-mix(in oklab, var(--c) 72%, transparent),
+    0 1.8cqw 3.8cqw rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.mobius-card:hover .mobius-back,
+.mobius-card:focus-visible .mobius-back {
+  border-color: var(--c);
+  box-shadow: 0 0 4cqw color-mix(in oklab, var(--c) 55%, transparent);
+}
+
+.mobius-hands {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(3.6cqw);
+  pointer-events: none;
+}
+
+.mobius-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  border-radius: 999px;
+  will-change: transform;
+}
+
+.mobius-hand-h {
+  width: 3px;
+  height: 16.5cqw;
+  margin-left: -1.5px;
+  background: var(--fg);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.mobius-hand-m {
+  width: 2px;
+  height: 25.5cqw;
+  margin-left: -1px;
+  background: rgba(240, 239, 245, 0.9);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.mobius-hand-s {
+  width: 1.25px;
+  height: 28cqw;
+  margin-left: -0.625px;
+  background: var(--accent);
+}
+
+.mobius-pivot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.9cqw;
+  height: 1.9cqw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--fg);
+  border: 0.38cqw solid var(--bg);
+  box-shadow: 0 0 1.6cqw rgba(0, 0, 0, 0.7);
+}
+
+/* IRCTC Dark Grid Pattern */
+.irctc-grid-bg {
+  background-color: #090c12;
+  background-image:
+    linear-gradient(to right, rgba(46, 70, 115, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46, 70, 115, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-fade {
+  animation: modalFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-modal-fade,
+  .animate-modal-panel {
+    animation: none !important;
+  }
+  .mobius-side {
+    transition: none !important;
+  }
+}
